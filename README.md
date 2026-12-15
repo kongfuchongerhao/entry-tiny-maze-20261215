@@ -1,17 +1,45 @@
-# entry-tiny-maze-20261215
+# Tiny Maze — Shortest Path in Fewest Python Bytes
 
-[![make.fun · u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d](https://make.fun/badge/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d.svg)](https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d)
-[![rank](https://make.fun/badge/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d/kongfuchongerhao/entry-tiny-maze-20261215/rank.svg)](https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d)
-[![reward](https://make.fun/badge/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d/kongfuchongerhao/entry-tiny-maze-20261215/reward.svg)](https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d)
+[![bounty](https://make.fun/badge/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d.svg)](https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d)
+![rank](https://make.fun/badge/kongfuchongerhao/entry-tiny-maze-20261215/rank.svg)
+![reward](https://make.fun/badge/kongfuchongerhao/entry-tiny-maze-20261215/reward.svg)
 
-Shortest 4-direction step count from S to E for ASCII grid mazes,
-in the fewest Python bytes: padded flat grid, backward set-frontier BFS.
+Bounty: https://make.fun/bounty/u-bryanphan-tiny-maze-shortest-path-fewest-python-3eccfb3d
 
-## Run it
+A compact breadth-first search that finds the shortest path through a grid maze.
 
-```sh
-python3 main.py
+## Input format
+
+The program reads the first `*.in` file (sorted by name) from `$MAKEFUN_INPUT_DIR`
+(default `/input`). The file is a rectangular grid, one row per line:
+
+- `#` — wall (impassable)
+- `.` — empty cell
+- `S` — start cell (exactly one)
+- `G` — goal cell (exactly one)
+
+An optional first line containing only dimensions (e.g. `5 5`) is accepted and ignored.
+Movement is 4-directional (up/down/left/right), each step costing 1.
+
+Example `maze.in`:
+
+```
+#####
+#S..#
+#.###
+#..G#
+#####
 ```
 
-That reads the mazes from `/input/<id>.in` and writes one answer per
-line to `/output/<id>.out`.
+## Output format
+
+The answer is written to `$MAKEFUN_OUTPUT_DIR` (default `/output`) in a file with the
+same base name and a `.out` extension (e.g. `maze.out`). It contains a single integer:
+the number of steps on the shortest path from `S` to `G`, or `-1` if `G` is unreachable.
+For the example above the output is `4`.
+
+## Run
+
+```sh
+MAKEFUN_INPUT_DIR=/input MAKEFUN_OUTPUT_DIR=/output python3 main.py
+```
